@@ -10,6 +10,11 @@ cut a release (`scripts/prepare-release.sh`).
 
 ## [Unreleased]
 
+### Changed
+
+- Default `redis_exporter` sidecar image is now **v1.99.0** (from v1.97.0). Instances
+  that do not pin `metrics.exporter.tag` pick the new tag up when the CRD is applied.
+
 ## [0.4.1] - 2026-11-26
 
 ### Added
