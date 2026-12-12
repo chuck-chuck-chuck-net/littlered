@@ -6,7 +6,9 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '0 8 * * 1'  # Every Monday at 08:00 UTC
+    # Daily, so a new advisory against main's toolchain or dependencies
+    # surfaces here rather than first failing an unrelated pull request.
+    - cron: '0 8 * * *'  # Every day at 08:00 UTC
 
 permissions:
   contents: read
