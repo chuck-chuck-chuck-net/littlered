@@ -4,6 +4,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Version updates default to direct dependencies only. Most of the
+    # vulnerable surface is indirect (golang.org/x/net via client-go and
+    # controller-runtime), so bump everything in go.mod. The `go` directive
+    # itself is never bumped by Dependabot; it moves by hand together with
+    # both builder images (hack/toolchain).
+    allow:
+      - dependency-type: all
     groups:
       k8s:
         patterns:
