@@ -15,6 +15,16 @@ cut a release (`scripts/prepare-release.sh`).
 - Default `redis_exporter` sidecar image is now **v1.99.0** (from v1.97.0). Instances
   that do not pin `metrics.exporter.tag` pick the new tag up when the CRD is applied.
 
+### Security
+
+- **Go toolchain moved to 1.26.12, `golang.org/x/net` to v0.64.0.** `govulncheck ./...`
+  reported four reachable standard-library vulnerabilities at go1.26.11 — GO-2026-7051
+  (IDNA CPU exhaustion in `net/http`), GO-2026-7049 (HTTPS-proxy HTTP/2 connection pooled
+  under the target authority), GO-2026-7039 and GO-2026-7037 (`mime/multipart` header
+  memory pinning and media-type allocations) — plus GO-2026-7051 in `golang.org/x/net`.
+  `go.mod` and both container builders move together, as the toolchain agreement test in
+  `hack/toolchain` requires; the other `golang.org/x` modules follow transitively.
+
 ## [0.4.1] - 2026-11-26
 
 ### Added

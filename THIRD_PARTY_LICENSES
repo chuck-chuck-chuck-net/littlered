@@ -5470,9 +5470,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring
-Version: v0.94.1
+Version: v0.95.2
 License: Apache-2.0
-URL:     https://github.com/prometheus-operator/prometheus-operator/blob/pkg/apis/monitoring/v0.94.1/pkg/apis/monitoring/LICENSE
+URL:     https://github.com/prometheus-operator/prometheus-operator/blob/pkg/apis/monitoring/v0.95.2/pkg/apis/monitoring/LICENSE
 ================================================================================
 
 Apache License
@@ -6556,9 +6556,9 @@ URL:     https://github.com/prometheus/procfs/blob/v0.21.1/LICENSE
 
 ================================================================================
 Module:  github.com/redis/go-redis/v9
-Version: v9.22.0
+Version: v9.24.1
 License: BSD-2-Clause
-URL:     https://github.com/redis/go-redis/blob/v9.22.0/LICENSE
+URL:     https://github.com/redis/go-redis/blob/v9.24.1/LICENSE
 ================================================================================
 
 Copyright (c) 2013 The github.com/redis/go-redis Authors.
@@ -9173,9 +9173,9 @@ URL:     https://github.com/open-telemetry/opentelemetry-proto-go/blob/otlp/v1.1
 
 ================================================================================
 Module:  go.uber.org/atomic
-Version: v1.11.0
+Version: v1.12.0
 License: MIT
-URL:     https://github.com/uber-go/atomic/blob/v1.11.0/LICENSE.txt
+URL:     https://github.com/uber-go/atomic/blob/v1.12.0/LICENSE.txt
 ================================================================================
 
 Copyright (c) 2016 Uber Technologies, Inc.
@@ -9562,9 +9562,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  golang.org/x/net
-Version: v0.61.0
+Version: v0.64.0
 License: BSD-3-Clause
-URL:     https://cs.opensource.google/go/x/net/+/v0.61.0:LICENSE
+URL:     https://cs.opensource.google/go/x/net/+/v0.64.0:LICENSE
 ================================================================================
 
 Copyright 2009 The Go Authors.
@@ -9634,9 +9634,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  golang.org/x/sync
-Version: v0.24.0
+Version: v0.25.0
 License: BSD-3-Clause
-URL:     https://cs.opensource.google/go/x/sync/+/v0.24.0:LICENSE
+URL:     https://cs.opensource.google/go/x/sync/+/v0.25.0:LICENSE
 ================================================================================
 
 Copyright 2009 The Go Authors.
@@ -9670,9 +9670,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  golang.org/x/sys
-Version: v0.49.0
+Version: v0.50.0
 License: BSD-3-Clause
-URL:     https://cs.opensource.google/go/x/sys/+/v0.49.0:LICENSE
+URL:     https://cs.opensource.google/go/x/sys/+/v0.50.0:LICENSE
 ================================================================================
 
 Copyright 2009 The Go Authors.
@@ -9706,9 +9706,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  golang.org/x/term
-Version: v0.47.0
+Version: v0.48.0
 License: BSD-3-Clause
-URL:     https://cs.opensource.google/go/x/term/+/v0.47.0:LICENSE
+URL:     https://cs.opensource.google/go/x/term/+/v0.48.0:LICENSE
 ================================================================================
 
 Copyright 2009 The Go Authors.
@@ -9742,9 +9742,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  golang.org/x/text
-Version: v0.43.0
+Version: v0.44.0
 License: BSD-3-Clause
-URL:     https://cs.opensource.google/go/x/text/+/v0.43.0:LICENSE
+URL:     https://cs.opensource.google/go/x/text/+/v0.44.0:LICENSE
 ================================================================================
 
 Copyright 2009 The Go Authors.
@@ -10765,9 +10765,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  k8s.io/api
-Version: v0.37.1
+Version: v0.37.3
 License: Apache-2.0
-URL:     https://github.com/kubernetes/api/blob/v0.37.1/LICENSE
+URL:     https://github.com/kubernetes/api/blob/v0.37.3/LICENSE
 ================================================================================
 
 
@@ -10976,9 +10976,9 @@ URL:     https://github.com/kubernetes/api/blob/v0.37.1/LICENSE
 
 ================================================================================
 Module:  k8s.io/apiextensions-apiserver/pkg/apis/apiextensions
-Version: v0.37.0
+Version: v0.37.2
 License: Apache-2.0
-URL:     https://github.com/kubernetes/apiextensions-apiserver/blob/v0.37.0/LICENSE
+URL:     https://github.com/kubernetes/apiextensions-apiserver/blob/v0.37.2/LICENSE
 ================================================================================
 
 
@@ -11187,9 +11187,9 @@ URL:     https://github.com/kubernetes/apiextensions-apiserver/blob/v0.37.0/LICE
 
 ================================================================================
 Module:  k8s.io/apimachinery/pkg
-Version: v0.37.1
+Version: v0.37.3
 License: Apache-2.0
-URL:     https://github.com/kubernetes/apimachinery/blob/v0.37.1/LICENSE
+URL:     https://github.com/kubernetes/apimachinery/blob/v0.37.3/LICENSE
 ================================================================================
 
 
@@ -11398,9 +11398,9 @@ URL:     https://github.com/kubernetes/apimachinery/blob/v0.37.1/LICENSE
 
 ================================================================================
 Module:  k8s.io/apimachinery/third_party/forked/golang
-Version: v0.37.1
+Version: v0.37.3
 License: BSD-3-Clause
-URL:     https://github.com/kubernetes/apimachinery/blob/v0.37.1/third_party/forked/golang/LICENSE
+URL:     https://github.com/kubernetes/apimachinery/blob/v0.37.3/third_party/forked/golang/LICENSE
 ================================================================================
 
 Copyright (c) 2009 The Go Authors. All rights reserved.
@@ -11434,9 +11434,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  k8s.io/apiserver
-Version: v0.37.0
+Version: v0.37.2
 License: Apache-2.0
-URL:     https://github.com/kubernetes/apiserver/blob/v0.37.0/LICENSE
+URL:     https://github.com/kubernetes/apiserver/blob/v0.37.2/LICENSE
 ================================================================================
 
 
@@ -11645,9 +11645,9 @@ URL:     https://github.com/kubernetes/apiserver/blob/v0.37.0/LICENSE
 
 ================================================================================
 Module:  k8s.io/client-go
-Version: v0.37.1
+Version: v0.37.3
 License: Apache-2.0
-URL:     https://github.com/kubernetes/client-go/blob/v0.37.1/LICENSE
+URL:     https://github.com/kubernetes/client-go/blob/v0.37.3/LICENSE
 ================================================================================
 
 
@@ -11856,9 +11856,9 @@ URL:     https://github.com/kubernetes/client-go/blob/v0.37.1/LICENSE
 
 ================================================================================
 Module:  k8s.io/component-base
-Version: v0.37.0
+Version: v0.37.2
 License: Apache-2.0
-URL:     https://github.com/kubernetes/component-base/blob/v0.37.0/LICENSE
+URL:     https://github.com/kubernetes/component-base/blob/v0.37.2/LICENSE
 ================================================================================
 
 
@@ -13176,9 +13176,9 @@ URL:     https://github.com/kubernetes/kube-openapi/blob/be32def86098/pkg/valida
 
 ================================================================================
 Module:  k8s.io/streaming/pkg
-Version: v0.37.1
+Version: v0.37.3
 License: Apache-2.0
-URL:     https://github.com/kubernetes/streaming/blob/v0.37.1/LICENSE
+URL:     https://github.com/kubernetes/streaming/blob/v0.37.3/LICENSE
 ================================================================================
 
 
@@ -13387,9 +13387,9 @@ URL:     https://github.com/kubernetes/streaming/blob/v0.37.1/LICENSE
 
 ================================================================================
 Module:  k8s.io/utils
-Version: v0.0.0-20260707023825-cf1189d6abe3
+Version: v0.0.0-20261023123148-ca04ba58ecab
 License: Apache-2.0
-URL:     https://github.com/kubernetes/utils/blob/cf1189d6abe3/LICENSE
+URL:     https://github.com/kubernetes/utils/blob/ca04ba58ecab/LICENSE
 ================================================================================
 
 
@@ -13598,9 +13598,9 @@ URL:     https://github.com/kubernetes/utils/blob/cf1189d6abe3/LICENSE
 
 ================================================================================
 Module:  k8s.io/utils/internal/third_party/forked/golang
-Version: v0.0.0-20260707023825-cf1189d6abe3
+Version: v0.0.0-20261023123148-ca04ba58ecab
 License: BSD-3-Clause
-URL:     https://github.com/kubernetes/utils/blob/cf1189d6abe3/internal/third_party/forked/golang/LICENSE
+URL:     https://github.com/kubernetes/utils/blob/ca04ba58ecab/internal/third_party/forked/golang/LICENSE
 ================================================================================
 
 Copyright (c) 2012 The Go Authors. All rights reserved.
@@ -13634,9 +13634,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 Module:  k8s.io/utils/third_party/forked/golang/btree
-Version: v0.0.0-20260707023825-cf1189d6abe3
+Version: v0.0.0-20261023123148-ca04ba58ecab
 License: Apache-2.0
-URL:     https://github.com/kubernetes/utils/blob/cf1189d6abe3/third_party/forked/golang/btree/LICENSE
+URL:     https://github.com/kubernetes/utils/blob/ca04ba58ecab/third_party/forked/golang/btree/LICENSE
 ================================================================================
 
 
@@ -14054,9 +14054,9 @@ URL:     https://github.com/kubernetes-sigs/apiserver-network-proxy/blob/konnect
 
 ================================================================================
 Module:  sigs.k8s.io/controller-runtime
-Version: v0.25.1
+Version: v0.25.3
 License: Apache-2.0
-URL:     https://github.com/kubernetes-sigs/controller-runtime/blob/v0.25.1/LICENSE
+URL:     https://github.com/kubernetes-sigs/controller-runtime/blob/v0.25.3/LICENSE
 ================================================================================
 
                                  Apache License
