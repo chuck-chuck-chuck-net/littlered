@@ -304,9 +304,7 @@ type ExporterSpec struct {
 	Path string `json:"path,omitempty"`
 
 	// Tag is the image version tag.
-	// Keep in sync with redis-exporter.Dockerfile (the source Dependabot bumps);
-	// kubebuilder markers must be string literals so this cannot reference the const.
-	// +kubebuilder:default="v1.99.0"
+	// If omitted, the operator uses the redis_exporter version it was released with.
 	// +optional
 	Tag string `json:"tag,omitempty"`
 

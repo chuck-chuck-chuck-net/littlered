@@ -12,8 +12,12 @@ cut a release (`scripts/prepare-release.sh`).
 
 ### Changed
 
-- Default `redis_exporter` sidecar image is now **v1.99.0** (from v1.97.0). Instances
-  that do not pin `metrics.exporter.tag` pick the new tag up when the CRD is applied.
+- **The default `redis_exporter` tag is no longer a CRD default.** The operator fills in an
+  omitted `metrics.exporter.tag` with the version it was released with, read from
+  `api/v1alpha1/redis-exporter.Dockerfile` (v1.97.0 in 0.4.1). That file is now the only place
+  the version is written, so a Dependabot bump needs no follow-up commit. The operator stores
+  the tag in the CR when it first adopts an instance, so existing instances normally keep the
+  version they have; set `metrics.exporter.tag` to change it.
 
 ### Security
 
