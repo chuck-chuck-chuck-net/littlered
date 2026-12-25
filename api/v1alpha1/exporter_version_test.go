@@ -18,8 +18,9 @@ package v1alpha1
 
 import (
 	"os"
-	"strings"
 	"testing"
+
+	"sigs.k8s.io/yaml"
 )
 
 func TestParseExporterImage(t *testing.T) {
@@ -68,22 +69,77 @@ func TestParseExporterImage(t *testing.T) {
 	}
 }
 
-// TestExporterDefaultsMatchDockerfile ensures the embedded source of truth, the
-// kubebuilder default literal, and the generated CRD stay in lockstep. A
-// Dependabot bump to redis-exporter.Dockerfile that hasn't been mirrored into
-// the kubebuilder marker + `make manifests` will fail here.
-func TestExporterDefaultsMatchDockerfile(t *testing.T) {
+// crdSchema is the slice of an OpenAPI schema node this test navigates.
+type crdSchema struct {
+	Default    any                  `json:"default"`
+	Properties map[string]crdSchema `json:"properties"`
+}
+
+// TestExporterTagHasNoCRDDefault keeps redis-exporter.Dockerfile the only place
+// the default exporter version is written down. Dependabot edits that file and
+// nothing else, so a second copy in the CRD (a +kubebuilder:default marker on
+// ExporterSpec.Tag) makes every bump need a manual follow-up commit. The operator
+// fills an omitted tag from DefaultExporterTag instead.
+//
+// The path is a constant that version bumps do not touch, so it keeps its CRD
+// default and only has to agree with the Dockerfile.
+func TestExporterTagHasNoCRDDefault(t *testing.T) {
 	const crdPath = "../../config/crd/bases/redis.chuck-chuck-chuck.net_littlereds.yaml"
-	crd, err := os.ReadFile(crdPath)
+	raw, err := os.ReadFile(crdPath)
 	if err != nil {
 		t.Fatalf("reading generated CRD: %v", err)
 	}
-	crdStr := string(crd)
-
-	if want := "default: " + DefaultExporterTag + "\n"; !strings.Contains(crdStr, want) {
-		t.Errorf("CRD %s missing exporter tag default %q; run `make manifests` and update the kubebuilder marker on ExporterSpec.Tag", crdPath, DefaultExporterTag)
+	var crd struct {
+		Spec struct {
+			Versions []struct {
+				Name   string `json:"name"`
+				Schema struct {
+					OpenAPIV3Schema crdSchema `json:"openAPIV3Schema"`
+				} `json:"schema"`
+			} `json:"versions"`
+		} `json:"spec"`
 	}
-	if want := "default: " + DefaultExporterPath + "\n"; !strings.Contains(crdStr, want) {
-		t.Errorf("CRD %s missing exporter path default %q; run `make manifests`", crdPath, DefaultExporterPath)
+	if err := yaml.Unmarshal(raw, &crd); err != nil {
+		t.Fatalf("parsing generated CRD: %v", err)
+	}
+	if len(crd.Spec.Versions) == 0 {
+		t.Fatal("generated CRD declares no versions")
+	}
+
+	for _, v := range crd.Spec.Versions {
+		exporter := v.Schema.OpenAPIV3Schema.
+			Properties["spec"].Properties["metrics"].Properties["exporter"]
+
+		tag, ok := exporter.Properties["tag"]
+		if !ok {
+			t.Fatalf("%s: spec.metrics.exporter.tag not found in the CRD schema", v.Name)
+		}
+		if tag.Default != nil {
+			t.Errorf("%s: spec.metrics.exporter.tag has CRD default %v, want none: "+
+				"redis-exporter.Dockerfile is the only place the version may live", v.Name, tag.Default)
+		}
+		if got := exporter.Properties["path"].Default; got != DefaultExporterPath {
+			t.Errorf("%s: spec.metrics.exporter.path has CRD default %v, want %q", v.Name, got, DefaultExporterPath)
+		}
+	}
+}
+
+// TestOmittedExporterTagUsesDockerfileVersion is the other half: with no CRD
+// default, an omitted tag must still resolve, and an explicit one must survive.
+func TestOmittedExporterTagUsesDockerfileVersion(t *testing.T) {
+	_, want := parseExporterImage(redisExporterDockerfile)
+
+	lr := &LittleRed{}
+	lr.SetDefaults()
+	if got := lr.Spec.Metrics.Exporter.Tag; got != want {
+		t.Errorf("omitted tag defaulted to %q, want %q", got, want)
+	}
+
+	const pinned = "v1.0.0-pinned"
+	lr = &LittleRed{}
+	lr.Spec.Metrics.Exporter.Tag = pinned
+	lr.SetDefaults()
+	if got := lr.Spec.Metrics.Exporter.Tag; got != pinned {
+		t.Errorf("explicit tag became %q, want %q", got, pinned)
 	}
 }

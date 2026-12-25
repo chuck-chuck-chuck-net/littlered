@@ -107,8 +107,9 @@ const (
 var redisExporterDockerfile string
 
 // DefaultExporterPath and DefaultExporterTag are parsed from
-// redis-exporter.Dockerfile. Keep the kubebuilder default marker on
-// ExporterSpec.Tag in sync (it must be a string literal); TestExporterDefaultsMatchDockerfile guards against drift.
+// redis-exporter.Dockerfile. ExporterSpec.Tag deliberately has no kubebuilder
+// default marker: it would have to be a string literal, i.e. a second copy of the
+// version that Dependabot does not update. TestExporterTagHasNoCRDDefault guards this.
 var DefaultExporterPath, DefaultExporterTag = parseExporterImage(redisExporterDockerfile)
 
 // parseExporterImage extracts the image path (without registry host) and tag

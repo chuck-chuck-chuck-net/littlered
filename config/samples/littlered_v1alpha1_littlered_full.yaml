@@ -45,7 +45,8 @@ spec:
     exporter:
       # Registry inherits from image.registry if empty
       path: oliver006/redis_exporter
-      tag: v1.99.0
+      # Tag defaults to the version the operator was released with; set it to pin one
+      # tag: <version>
     serviceMonitor:
       enabled: false
       interval: "30s"
