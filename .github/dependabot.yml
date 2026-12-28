@@ -21,6 +21,21 @@ updates:
           # selection under a prometheus-operator title (#145). Move it with
           # the group it actually belongs to.
           - "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring"
+    # Dependabot takes the newest version of every module, but controller-runtime
+    # supports a new Kubernetes minor only some time after it is released (#204:
+    # k8s.io 0.38 does not compile against controller-runtime v0.25.3). Hold these
+    # back; a controller-runtime bump raises them to the versions it requires.
+    ignore:
+      - dependency-name: "k8s.io/*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      # Only has date-based pseudo-versions, so the semver rule above cannot hold
+      # it back, and a newer one breaks the build on its own.
+      - dependency-name: "k8s.io/kube-openapi"
+      # Every version changes the generated CRDs, so bump it by hand together with
+      # `make manifests generate`.
+      - dependency-name: "sigs.k8s.io/controller-tools"
 
   - package-ecosystem: github-actions
     directory: /
